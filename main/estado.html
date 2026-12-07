@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Survivor-Bot · Regras, Funcionalidades & Testes</title>
+  <meta name="description" content="Estado de implementação das regras, funcionalidades extra e resultados dos testes do Survivor-Bot (IA - UMa).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .estado-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .estado-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .estado-card h3 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      font-size: 1.05rem;
+    }
+    .lista-estado {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .lista-estado li {
+      margin-bottom: 10px;
+      line-height: 1.45;
+      font-size: 0.94rem;
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .pill-ok { background: #16a34a; color: #fff; }
+    .pill-sim { background: #d97706; color: #fff; }
+    .pill-todo { background: #475569; color: #fff; }
+
+    .tabela-box {
+      overflow-x: auto;
+      margin-top: 14px;
+    }
+    .tabela-testes th:first-child,
+    .tabela-testes td:first-child {
+      white-space: nowrap;
+      width: 1%;
+    }
+    .res-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    }
+    .res-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .res-pass { background: #16a34a; color: #fff; }
+    .res-fix  { background: #2563eb; color: #fff; }
+    .res-warn { background: #d97706; color: #fff; }
+    .res-pend { background: #64748b; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- Barra Lateral (igual ao index.html) -->
+    <aside class="rail">
+      <header class="masthead">
+        <span class="tag-projeto">IA · UMa</span>
+        <h1>Survivor-Bot</h1>
+        <h2><b>Grupo 10</b></h2>
+        <p>Painel técnico de regras, funcionalidades e validação.</p>
+      </header>
+
+      <div class="feedback-box">
+        <a href="mailto:2145523@student.uma.pt?cc=2132423@student.uma.pt,2122123@student.uma.pt,2172524@student.uma.pt,2103523@student.uma.pt&subject=Feedback%20Survivor-Bot%20-%20Projeto%20IA" class="btn-feedback">
+          ✉️ Enviar Feedback
+        </a>
+      </div>
+
+      <!-- Navegação entre Páginas -->
+      <div class="nav-paginas" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px;">
+        <a href="index.html" class="btn-feedback" style="text-align: center; opacity: 0.85;">
+          📅 Diário Semanal
+        </a>
+        <a href="estado.html" class="btn-feedback" style="text-align: center; font-weight: 700; opacity: 1;">
+          📋 Regras & Testes
+        </a>
+      </div>
+
+      <nav aria-label="Secções">
+        <p class="nav-titulo">SECÇÕES DO PAINEL</p>
+        <ul id="indice">
+          <li><a href="#sec-regras">Estado das Regras</a></li>
+          <li><a href="#sec-extras">Funcionalidades Extra</a></li>
+          <li><a href="#sec-testes">Registo de Testes</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main>
+      <section class="dashboard-resumo">
+        <h2>📋 Estado Técnico & Validação</h2>
+        <p>Resumo prático do que já está funcional no robô físico, o que existe apenas em simulação e os testes realizados.</p>
+        <div class="status-grid">
+          <div class="status-card"><strong>Implementado:</strong> 11 Mecânicas</div>
+          <div class="status-card"><strong>Só Simulação / Afinar:</strong> 4 Itens</div>
+          <div class="status-card"><strong>Por Implementar:</strong> 3 Itens</div>
+          <div class="status-card"><strong>Níveis de Teste:</strong> 5 Cenários</div>
+        </div>
+      </section>
+
+      <!-- 1. ESTADO DAS REGRAS DO JOGO -->
+      <article class="entrada" id="sec-regras">
+        <header class="entrada-cab">
+          <span class="num">Regras</span>
+          <div>
+            <h2>Estado de Implementação das Regras Base</h2>
+            <p class="data">Comparação entre ambiente simulado e robô físico EV3</p>
+          </div>
+        </header>
+
+        <div class="estado-grid">
+          <div class="estado-card">
+            <h3>✅ Implementado (Físico + Simulação)</h3>
+            <ul class="lista-estado">
+              <li><span class="pill pill-ok">COMPLETO</span> Grelha 6×6 com início em (0,0) e Nave-Mãe em (5,5).</li>
+              <li><span class="pill pill-ok">COMPLETO</span> Recolha de Plantas (Verde) com fecho de pinça e entrega em (5,5) (Rosa).</li>
+              <li><span class="pill pill-ok">COMPLETO</span> Alarme da caixa de transporte ativo enquanto transporta planta.</li>
+              <li><span class="pill pill-ok">COMPLETO</span> Deteção de Robôs Anti-Vida a 1 casa e interferência de radar até 2 casas (Ultrassónico).</li>
+              <li><span class="pill pill-ok">COMPLETO</span> Recolha de Bateria EMP (Azul) e disparo direcional em cone frontal.</li>
+              <li><span class="pill pill-ok">COMPLETO</span> Atordoamento (Stun de 2 turnos) com Taser adjacente.</li>
+              <li><span class="pill pill-ok">COMPLETO</span> Colisão com inimigo ativo (Vermelho) resulta em captura/derrota.</li>
+            </ul>
+          </div>
+
+          <div class="estado-card">
+            <h3>🧪 Só Simulação / Em Afinamento</h3>
+            <ul class="lista-estado">
+              <li><span class="pill pill-sim">SIMULAÇÃO</span> Perseguição coordenada dupla (Blinky + Pinky) nos modos Difícil e Caos.</li>
+              <li><span class="pill pill-sim">AFINAMENTO</span> Deteção automática por cor de Inimigo com Planta (base Laranja 32% vs. Vermelho 24%).</li>
+              <li><span class="pill pill-sim">AFINAMENTO</span> Calibração fina de <code>GRAUS_POR_CASA</code> nas casas de 31,5 cm × 31,5 cm.</li>
+              <li><span class="pill pill-sim">AFINAMENTO</span> Margem de acerto do Taser (420 mm) consoante recuo do sensor ultrassónico.</li>
+            </ul>
+          </div>
+
+          <div class="estado-card">
+            <h3>⏳ Por Implementar</h3>
+            <ul class="lista-estado">
+              <li><span class="pill pill-todo">PENDENTE</span> Camada visual de cores (Verde, Azul, Rosa) no simulador Python.</li>
+              <li><span class="pill pill-todo">PENDENTE</span> Seletor de Níveis Controlados (Níveis 1 a 5) no menu LCD do EV3.</li>
+              <li><span class="pill pill-todo">PENDENTE</span> Relatório automático no ecrã com a lista de coordenadas de obstáculos detetados no fim do teste.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. FUNCIONALIDADES ADICIONAIS & ARQUITETURA -->
+      <article class="entrada" id="sec-extras">
+        <header class="entrada-cab">
+          <span class="num">Extras</span>
+          <div>
+            <h2>Funcionalidades Adicionais e Níveis de Teste</h2>
+            <p class="data">Melhorias criadas pelo grupo além das regras base do enunciado</p>
+          </div>
+        </header>
+
+        <div class="estado-grid">
+          <div class="estado-card">
+            <h3>🧠 Inteligência Artificial & Controlo</h3>
+            <ul class="lista-estado">
+              <li><span class="pill pill-ok">ATIVO</span> <strong>A* Orientado:</strong> Penaliza rotações físicas de 90° e 180° para reduzir desgaste e erro nas lagartas.</li>
+              <li><span class="pill pill-ok">ATIVO</span> <strong>Travagem Reativa por Radar:</strong> Interrompe movimentos de 2 passos a meio caso o radar dispare no 1.º passo.</li>
+              <li><span class="pill pill-ok">ATIVO</span> <strong>Avanço de Encaixe (<code>avancar_encaixe</code>):</strong> Compensa a posição frontal do sensor de cor antes de fechar a pinça.</li>
+              <li><span class="pill pill-ok">ATIVO</span> <strong>4 Modos de Dificuldade:</strong> Fácil, Médio, Difícil e Caos selecionáveis diretamente nos botões do EV3.</li>
+            </ul>
+          </div>
+
+          <div class="estado-card">
+            <h3>🎯 5 Níveis Controlados (Plano de Validação)</h3>
+            <ul class="lista-estado">
+              <li><strong>Nível 1 (Odometria & Obstáculos):</strong> Navegar de (0,0) a (5,5) desviando-se de 3 torres fixas e listar as suas posições.</li>
+              <li><strong>Nível 2 (Circuito de Cartolinas):</strong> Recolher EMP em (0,2), agarrar Planta em (2,2) e entregar em (5,5).</li>
+              <li><strong>Nível 3 (Reflexo de Radar):</strong> Ativar travagem preventiva ao detetar inimigo a 2 casas durante avanço duplo.</li>
+              <li><strong>Nível 4 (Combate & Revista):</strong> Atordoar inimigo com planta em (2,3), revistar, recuperar planta e fugir.</li>
+              <li><strong>Nível 5 (Anti-Loop):</strong> Escapar de corredor bloqueado junto a (5,5) sem entrar em ciclo na Nave-Mãe.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. REGISTO DE TESTES REALIZADOS -->
+      <article class="entrada" id="sec-testes">
+        <header class="entrada-cab">
+          <span class="num">Testes</span>
+          <div>
+            <h2>Registo de Testes e Resultados</h2>
+            <p class="data">Histórico de validação física e correções aplicadas</p>
+          </div>
+        </header>
+
+        <div class="tabela-box">
+          <table class="tabela-testes">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Cenário Testado</th>
+                <th>Ambiente</th>
+                <th>Estado</th>
+                <th>O que Aconteceu & Solução Aplicada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>T-01</strong></td>
+                <td>Sweep ultrassónico nos cantos (0,0) e (5,0)</td>
+                <td>Físico (EV3)</td>
+                <td><span class="res-badge res-pass">PASSOU</span></td>
+                <td>Rodava 360° desnecessariamente; otimizado para varrer apenas direções válidas dentro do tabuleiro.</td>
+              </tr>
+              <tr>
+                <td><strong>T-02</strong></td>
+                <td>Recolha física da caixa LEGO da Planta (Verde)</td>
+                <td>Físico (EV3)</td>
+                <td><span class="res-badge res-fix">CORRIGIDO</span></td>
+                <td>Parava na borda sem alcançar a caixa; adicionado <code>avancar_encaixe()</code> para centrar na pinça antes de fechar.</td>
+              </tr>
+              <tr>
+                <td><strong>T-03</strong></td>
+                <td>Exploração junto à Nave-Mãe (5,5) sem planta</td>
+                <td>Físico + Sim</td>
+                <td><span class="res-badge res-fix">CORRIGIDO</span></td>
+                <td>Entrava e saía de (5,5) em loop; bloqueado acesso a <code>GOAL_POS</code> enquanto <code>carregando_item == False</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>T-04</strong></td>
+                <td>Leitura de cor no tabuleiro maior (bordas vermelhas)</td>
+                <td>Físico (EV3)</td>
+                <td><span class="res-badge res-fix">CORRIGIDO</span></td>
+                <td>Linhas vermelhas da grelha geravam falso alerta no sweep; deteção de inimigos isolada no ultrassónico.</td>
+              </tr>
+              <tr>
+                <td><strong>T-05</strong></td>
+                <td>Disparo de Taser frontal a 1 casa em (5,0)</td>
+                <td>Físico (EV3)</td>
+                <td><span class="res-badge res-warn">EM RETESTE</span></td>
+                <td>Falhou confirmação por margem curta (360 mm); limiar ajustado para 420 mm para novo teste.</td>
+              </tr>
+              <tr>
+                <td><strong>T-06</strong></td>
+                <td>Níveis 1 a 5 (Testes Controlados Isolados)</td>
+                <td>Físico + Sim</td>
+                <td><span class="res-badge res-pend">PENDENTE</span></td>
+                <td>A executar após calibração final de <code>GRAUS_POR_CASA</code> em 4 casas seguidas.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <footer class="rodape">
+    <p>Projeto Survivor-Bot · Inteligência Artificial · Universidade da Madeira · <span id="ano"></span></p>
+  </footer>
+
+  <script>
+    document.getElementById("ano").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

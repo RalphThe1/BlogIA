@@ -1,11 +1,66 @@
-/* ============================================================
-   REGISTO DE PROGRESSO DO PROJETO SURVIVOR-BOT
-   ============================================================ */
-
 const POSTS = [
   /* ============================================================
    REGISTO DE PROGRESSO DO PROJETO SURVIVOR-BOT
    ============================================================ */
+  {
+    semana: 7,
+    titulo: "Depuração da IA no Mundo Real, Behavioral Checklist e Níveis de Teste Controlados",
+    data: "30 de novembro a 4 de dezembro de 2026",
+    objetivos: [
+      { texto: "Correção da paragem prematura na borda das plantas com rotina de encaixe da pinça", feito: true },
+      { texto: "Eliminação de falsos positivos nas divisórias vermelhas do tabuleiro de 31,5 cm", feito: true },
+      { texto: "Resolução do loop infinito de entrada/saída na Nave-Mãe (5,5) sem planta", feito: true },
+      { texto: "Definição da Behavioral Checklist e criação de 5 Níveis de Teste Controlado", feito: true },
+      { texto: "Integração da camada visual de cores no simulador 6x6", feito: false }
+    ],
+    descricao:
+      "Com o robô a deslocar-se e a rodar de forma consistente no tabuleiro de casas de 31,5 cm × 31,5 cm, os testes físicos reais revelaram três comportamentos emergentes inesperados na interação entre os sensores e o planeador A*:\n\n" +
+      "1. Paragem prematura na borda da planta: Ao mover o sensor de cor para a frente com travagem imediata, o robô parava assim que tocava na margem da cartolina verde, fechando a pinça no vazio antes de alcançar a caixa LEGO. Implementámos a rotina avancar_encaixe() para avançar alguns centímetros extra até centrar a caixa na pinça antes de fechar.\n" +
+      "2. Falsos positivos nas linhas da grelha: No tabuleiro maior, as linhas divisórias vermelhas disparavam alertas de colisão durante o sweep ultrassónico. Separámos a deteção de inimigos exclusivamente para o sensor ultrassónico e filtrámos a leitura de cor apenas para os objetivos no centro das casas.\n" +
+      "3. Loop na Nave-Mãe (5,5) sem planta: Quando o robô não carregava nenhuma planta e o radar detetava perigo, a heurística de evasão atribuía bónus máximo à célula (5,5), gerando um ciclo infinito de entrada e saída. Bloqueámos o acesso a GOAL_POS enquanto carregando_item == False e penalizámos o regresso imediato à penúltima posição.\n\n" +
+      "Para estruturar a reta final antes da defesa, definimos uma Behavioral Checklist rigorosa e criámos 5 Níveis de Teste Controlado (odometria com obstáculos fixos, circuito de cartolinas, travagem reativa por radar, combate com Taser/revista e teste anti-loop), replicando também as cores no simulador para validar cada cenário.",
+    fotos: [
+      {
+        ficheiro: "teste_encaixe_planta.jpg",
+        legenda: "Calibração do Encaixe: Ajuste do avanço extra após deteção do verde para centrar a caixa LEGO na pinça."
+      },
+      {
+        ficheiro: "tabuleiro_31_5cm.jpg",
+        legenda: "Novo Tabuleiro 6x6 (31,5 cm): Adaptação das distâncias de radar e odometria às dimensões finais da grelha."
+      }
+    ]
+  },
+  {
+    semana: 6,
+    titulo: "Transição para o Mundo Real: Adaptação Física ao Tabuleiro 6x6 e Hardware EV3",
+    data: "23 de novembro a 27 de novembro de 2026",
+    objetivos: [
+      { texto: "Construção física das peças de jogo em LEGO (Plantas de 3 cm vs. Inimigos de 18 cm)", feito: true },
+      { texto: "Reposicionamento do sensor de cor para a frente do chassis junto à pinça", feito: true },
+      { texto: "Otimização do sweep ultrassónico nas extremidades do tabuleiro (menor ângulo de rotação)", feito: true },
+      { texto: "Fixação das marcas coloridas no tabuleiro e afinação do spin-turn com giroscópio", feito: true },
+      { texto: "Implementação do menu interativo de escolha de dificuldade no ecrã LCD do EV3", feito: true }
+    ],
+    descricao:
+      "Nesta semana iniciámos a transição completa do simulador para o tabuleiro físico com o bloco EV3 a correr Pybricks MicroPython. O contacto com o mundo real obrigou a várias adaptações mecânicas e de perceção sensorial para garantir leituras fiáveis:\n\n" +
+      "• Diferenciação volumétrica em LEGO: Como o sensor ultrassónico (Port.S4) mede apenas distância, construímos as Plantas como caixas baixas e leves (~3 cm de altura) sobre cartolina verde e os Robôs Anti-Vida como torres planas altas (~18 cm) sobre cartolina vermelha. Desta forma, o feixe ultrassónico passa por cima das plantas sem gerar falsos obstáculos e deteta apenas os inimigos nas casas adjacentes.\n" +
+      "• Sensor de cor na frente: Inicialmente instalado na traseira, o sensor de cor (Port.S3) detetava as casas tarde demais, fazendo a pinça empurrar a planta antes de fechar. Reposicionámos o sensor na frente para leitura imediata.\n" +
+      "• Estabilidade nas rotações e diagnósticos: Fixámos as cartolinas ao tabuleiro com fita de pintor para evitar derrapagem das lagartas nas viragens de 90°, otimizámos o sweep do radar para rodar apenas para direções válidas dentro da grelha e resolvemos uma falha física de ligação (OSError: EIO na Port.B).",
+    fotos: [
+      {
+        ficheiro: "pecas_lego_planta_inimigo.jpg",
+        legenda: "Peças Físicas em LEGO: Caixa baixa da Planta (3 cm) vs. Torre plana do Robô Anti-Vida (18 cm) para leitura ultrassónica."
+      },
+      {
+        ficheiro: "sensor_cor_frente.jpg",
+        legenda: "Reposicionamento de Sensores: Sensor de cor instalado na frente junto à pinça de recolha."
+      },
+      {
+        ficheiro: "menu_lcd_ev3.jpg",
+        legenda: "Interface no Bloco EV3: Menu interativo no ecrã LCD para seleção do nível de dificuldade antes do arranque."
+      }
+    ]
+  },
   {
     semana: 5,
     titulo: "Redesign do Robô, Desafios da Garra e Otimização de Ligações",

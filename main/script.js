@@ -1,3 +1,4 @@
+//script.js
 (function () {
   const entradas = document.getElementById("entradas");
   const indice = document.getElementById("indice");
